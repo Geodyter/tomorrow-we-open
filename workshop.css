@@ -390,3 +390,20 @@ details[open]>.arcRow>span:first-child:before{content:"▾ "}
 .arcMatrix thead th:first-child{left:0;z-index:2}
 
 [data-mode=titlos] #exitGame{display:none} #karta .vima b {margin-left:.3em}
+
+/* 3.0 · πραγματικές φωτογραφίες της αίθουσας */
+.inquiry .inq-room,.v2rooms {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:12px 0 16px}
+.inquiry .inq-room figure,.v2rooms figure {margin:0}
+.inquiry .inq-room img {aspect-ratio:16/9!important}
+.inquiry .inq-room img,.v2rooms img {display:block; width:100%; height:auto; aspect-ratio:10/7; object-fit:cover; border-radius:10px; background:#d8cfc2}
+.v2rooms figcaption {font-size:.86em; margin-top:4px; opacity:.85}
+.inquiry .inq-shots {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin:16px 0}
+.inquiry .inq-shots legend {grid-column:1/-1; margin-bottom:8px}
+.inquiry .inq-shots label {position:relative; display:flex; flex-direction:column; border-radius:11px; background:var(--paper); color:var(--ink); border:2px solid transparent; cursor:pointer; overflow:hidden}
+.inquiry .inq-shots img {display:block; width:100%; aspect-ratio:10/7; object-fit:cover; background:#d8cfc2}
+.inquiry .inq-shots span {padding:8px 10px 10px; line-height:1.25; font-size:.93em}
+.inquiry .inq-shots input {position:absolute; top:8px; left:8px; width:22px; height:22px; margin:0; accent-color:var(--wine); cursor:pointer}
+.inquiry .inq-shots label:has(input:checked) {border-color:var(--wine); background:#fffaf0}
+.inquiry .inq-shots label:has(input:disabled:not(:checked)) {opacity:.55; cursor:default}
+.inquiry .inq-shots label:has(input:focus-visible) {outline:3px solid #185b72; outline-offset:2px}
+@media (max-width:900px) {.inquiry .inq-shots {grid-template-columns:repeat(2,minmax(0,1fr))} .inquiry .inq-room {gap:6px}}

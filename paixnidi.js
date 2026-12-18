@@ -2314,7 +2314,7 @@
         const t = Math.round(l.cov * 100),
             e = Object.keys(l.reg).filter(n => l.reg[n] < .82);
         I(_(2)), c("#kato").hidden = !0, v(`<h2>Κάλυψη επιφάνειας ${t}%</h2><p class="pos">${_e(t,t>85?"#4c9a68":"#d9a445")}</p>
-            <p>Από ${l.fr.length} λήψεις. ${e.length ? "Περιοχές που θέλουν κι άλλες λήψεις — "+e.map(n=>Wn[n]).join(", ")+"." : "Έχεις καλύψει σχεδόν όλη την ορατή εξωτερική επιφάνεια."}</p>
+            <p>Από ${l.fr.length} λήψεις. ${e.length ? "Θέλουν κι άλλες λήψεις: "+e.map(n=>Wn[n]).join(", ")+"." : "Έχεις καλύψει σχεδόν όλη την ορατή εξωτερική επιφάνεια."}</p>
             <p class="vaseNote">${l.ruler ? 'Ύψος εκπαιδευτικού ομοιώματος με την κλίμακα της προσομοίωσης <b>46 εκ.</b>' : '<b class="kak">Άγνωστο μέγεθος.</b> Χωρίς κλίμακα βλέπεις τις αναλογίες. Για μέτρηση, πάτα «Βγάλε κι άλλες» και βάλε κλίμακα.'}</p>
             <button class="b2 sm" id="kal" aria-pressed="false">Δείξε την κάλυψη</button><footer><button class="b2" id="pis">Βγάλε κι άλλες</button><button class="b1" id="epo">Συνέχισε</button></footer>`, "plai"), c("#kal").onclick = function() {
             h.heat = h.heat ? 0 : .85, this.setAttribute("aria-pressed", !!h.heat), this.textContent = h.heat ? "Κρύψε την κάλυψη" : "Δείξε την κάλυψη", y.tick()
@@ -2635,14 +2635,20 @@
 
         function room() {
             const verdicts = ["Πιθανή αίθουσα διδασκαλίας", "Πιθανός χώρος αποθήκευσης εξοπλισμού", "Ανεπαρκή στοιχεία για την κύρια χρήση"];
-            const evidence = ["Προβολέας πάνω στο τραπέζι", "Βιβλία πίσω από το πανί προβολής", "Παλιοί υπολογιστές σε σειρά", "Κλιματιστικό πάνω από τα παράθυρα"];
+            const evidence = ["Προβολέας στο τραπέζι, απέναντι από το πανί", "Βιβλία πίσω από το πανί προβολής", "Κουτιά υπολογιστών στη σειρά, χωρίς οθόνες", "Κλιματιστικό πάνω από τα παράθυρα", "Θέσεις με οθόνη και καρέκλα δίπλα στα παράθυρα"];
+            const shots = evidence.map((label, i) => `<label><input type="checkbox" name="evidence" value="${i}"><img src="${Lt("r/ev" + i + ".webp")}" alt="" loading="lazy"><span>${esc(label)}</span></label>`).join("");
+            const view = (file, label, alt) => `<figure><a href="${Lt("r/" + file + ".webp")}" target="_blank" rel="noopener" title="Άνοιγμα σε μεγάλο μέγεθος"><img src="${Lt("r/" + file + ".webp")}" alt="${esc(alt)}" loading="lazy"></a><figcaption>${esc(label)}</figcaption></figure>`;
             const objections = ["Ο Μνήμων δίνει πάντα τη σωστή ερμηνεία.", "Ο εξοπλισμός μπορεί να είχε αποθηκευτεί εκεί.", "Το πανί προβολής επιτρέπει και χρήση για διδασκαλία."];
             const archive = ["Ωρολόγιο πρόγραμμα της αίθουσας", "Δελτίο μεταφοράς υπολογιστών", "Κατάλογος αρχαίων αγγείων"];
             const limits = ["Η πηγή αρκεί για να βεβαιώσουμε την αποκλειστική χρήση.", "Ο σχεδιασμός ενός μαθήματος δεν αποδεικνύει ότι έγινε.", "Η μεταφορά δεν δείχνει πόσο έμεινε εκεί ο εξοπλισμός."];
             stage(4, "Η τελευταία λεζάντα · Σε τι χρησίμευε ο χώρος;",
-                `<p>Ο Μνήμων επιμένει ότι εδώ ήταν ιερό. Πώς διαβάζεις εσύ τα ευρήματα στη θέση τους;</p>
-                <div class="inq-split"><div>${choices("verdict", "Η υπόθεσή μας", verdicts)}</div>
-                <div>${choices("evidence", "Δύο παρατηρήσεις που τη στηρίζουν", evidence, true)}</div></div>
+                `<p>Ο Μνήμων επιμένει ότι εδώ ήταν ιερό. Πώς διαβάζεις εσύ τα ευρήματα στη θέση τους; Οι φωτογραφίες είναι καρέ από τα βίντεο των δύο ομάδων.</p>
+                <div class="inq-room">
+                    ${view("room_a", "Η αίθουσα · ομάδα Α", "Η αίθουσα από τη μεριά των παραθύρων. Πανί προβολής, τραπέζι με προβολέα, υπολογιστές στους τοίχους.")}
+                    ${view("room_b", "Η αίθουσα · ομάδα Β, μία εβδομάδα μετά", "Η ίδια αίθουσα μία εβδομάδα αργότερα. Το τραπέζι και οι καρέκλες έχουν αλλάξει θέση.")}
+                </div>
+                ${choices("verdict", "Η υπόθεσή μας", verdicts)}
+                <fieldset class="inq-shots"><legend>Δύο παρατηρήσεις που τη στηρίζουν</legend>${shots}</fieldset>
                 <div class="inq-decision">
                 ${dropdown("objection", "Ποια άλλη ανάγνωση εξετάζεις;", objections)}
                 ${dropdown("archive", "Τι θα αναζητούσες στο αρχείο;", archive)}
@@ -2650,8 +2656,9 @@
                 </div>`,
                 (d, ids) => {
                     const view = +d.verdict, other = +d.objection, source = +d.archive;
-                    const support = view === 0 ? ids.includes(0) && ids.includes(1) :
-                        view === 1 ? ids.includes(2) && !ids.includes(3) : !ids.includes(3);
+                    const teach = ids.filter(id => id === 0 || id === 1 || id === 4).length;
+                    const support = view === 0 ? teach === 2 :
+                        view === 1 ? ids.includes(2) && teach < 2 && !ids.includes(3) && !ids.includes(4) : !ids.includes(3);
                     const challenge = view === 2 ? other !== 0 : other === view + 1;
                     const tentative = source < 2 && +d.limit === source + 1;
                     result.room = (Number(support) + Number(challenge) + Number(source < 2) + Number(tentative)) / 4;
@@ -2663,7 +2670,7 @@
                     const label = `${result.verdict}. ${result.evidence.join(" · ")}. ${result.objection}`;
                     log.push(`Χώρος · ${label} Αρχείο · ${result.archive}. ${result.limit}`);
                     const notes = [
-                        support ? "" : "Το κλιματιστικό ταιριάζει σε πολλές χρήσεις. Ο προβολέας και τα βιβλία ενισχύουν τη διδασκαλία, οι παλιοί υπολογιστές την αποθήκευση.",
+                        support ? "" : "Το κλιματιστικό ταιριάζει σε κάθε χρήση. Ο προβολέας απέναντι από το πανί, τα βιβλία και οι θέσεις με οθόνη ενισχύουν τη διδασκαλία. Τα κουτιά χωρίς οθόνες ενισχύουν την αποθήκευση.",
                         challenge ? "" : "Εξέτασε μια ανταγωνιστική χρήση του χώρου.",
                         tentative ? result.limit : "Ένα ωρολόγιο πρόγραμμα δείχνει πρόθεση. Ένα δελτίο μεταφοράς δείχνει μετακίνηση. Ούτε το ένα ούτε το άλλο τεκμηριώνει αποκλειστική χρήση."
                     ];
@@ -3236,7 +3243,7 @@
     }
 
 
-    // 2.0 — επιλογή εργαστηρίου, διαδρομές και δεδομένα επίδειξης.
+    // επιλογή εργαστηρίου, διαδρομές και δεδομένα επίδειξης.
     const allStages = ["capture","learn","vase","source","inquiry","visits"];
     const stageNames = ["Καταγραφή","Εκπαίδευση ΤΝ","Φωτογραμμετρία","Πηγές","Έρευνα","Εγκαίνια"];
     const briefs = ["Βρες πέντε αντικείμενα. Για καθένα διάλεξε όνομα και τεκμήριο και τράβηξε τρεις λήψεις.",
@@ -3291,6 +3298,7 @@
         v(`<p class="v2label">ΠΑΝΕΠΙΣΤΗΜΙΟ ΠΑΤΡΩΝ · 2026–27</p>
         <h2>${L.tmima}</h2><p>${L.stoixeia[1]}</p>
         <p><b>HIA_D510</b> · ${L.mathimata[0]}<br><b>HIA_D703</b> · ${L.mathimata[1]}</p>
+        <div class="v2rooms"><figure><img src="${Lt("r/room_a.webp")}" alt="Η αίθουσα στη λήψη της ομάδας Α" loading="lazy"><figcaption>Ομάδα Α</figcaption></figure><figure><img src="${Lt("r/room_b.webp")}" alt="Η αίθουσα στη λήψη της ομάδας Β" loading="lazy"><figcaption>Ομάδα Β, μία εβδομάδα μετά</figcaption></figure></div>
         <p class="v2help">${L.psifiopoiisi} Ο ταξινομητής μαθαίνει τοπικά από χαρακτηριστικά αυτών των φωτογραφιών.</p>
         <p>Η αρχική ιστορία και οι πρώτες εκτιμήσεις του Μνήμονα είναι επινοημένες. Ο αμφορέας είναι εκπαιδευτικό ομοίωμα. Η κάλυψη από τις λήψεις υπολογίζεται με προσομοίωση. Οι εγγραφές του SearchCulture είναι πραγματικές.</p>
         <p class="ypo">Το παιχνίδι λειτουργεί χωρίς σύνδεση. Μόνο το άνοιγμα εξωτερικών πηγών απαιτεί διαδίκτυο. Οι ομάδες αποθηκεύονται σε αυτόν τον φυλλομετρητή.</p>
@@ -3305,7 +3313,7 @@
             const parts=plan.map(id=>stageNames[allStages.indexOf(id)]);
             const preset=routes[course].stages;
             const partial=plan.join()!==preset.join();
-            v(`<p class="v2label">${teacher?"ΕΡΓΑΣΤΗΡΙΟ ΔΙΔΑΣΚΟΝΤΑ":"ΝΕΑ ΠΑΡΤΙΔΑ"} · 2.0</p>
+            v(`<p class="v2label">${teacher?"ΕΡΓΑΣΤΗΡΙΟ ΔΙΔΑΣΚΟΝΤΑ":"ΝΕΑ ΠΑΡΤΙΔΑ"} · 3.0</p>
             <h2>${teacher?"Διαμόρφωσε το εργαστήριο":"Διάλεξε διαδρομή"}</h2>
             <div class="v2routes">${Object.entries(routes).map(([id,obj])=>`<button data-route="${id}" aria-pressed="${course===id}"><small>${obj.tag}</small><b>${obj.label}</b><span>${obj.text}</span></button>`).join("")}</div>
             ${teacher?`<div class="v2links"><b>Ενεργά βήματα</b><button id="demoRun" class="demoButton">Πείραμα με τις ετικέτες</button><button class="lnk" id="clearStages">${plan.length?"Αποεπιλογή όλων":"Επιλογή όλων"}</button></div>
@@ -3412,7 +3420,7 @@
             const e = Et;
             Et = null, e(B)
         }
-    }, document.title=L.titlos+" · 2.0", c("#logo").src = Lt("upatras.png"), c("#pL").innerHTML = it("L"), c("#pF").innerHTML = it("F"), c("#pR").innerHTML = it("R"), c("#pB").innerHTML = it("B"), c("#voith").onclick = () => Mn(), c("#paralipsi").onclick = () => wt && wt(), c("#menou").onclick = t => {
+    }, document.title=L.titlos+" · 3.0", c("#logo").src = Lt("upatras.png"), c("#pL").innerHTML = it("L"), c("#pF").innerHTML = it("F"), c("#pR").innerHTML = it("R"), c("#pB").innerHTML = it("B"), c("#voith").onclick = () => Mn(), c("#paralipsi").onclick = () => wt && wt(), c("#menou").onclick = t => {
         t.stopPropagation(), c("#menou").setAttribute("aria-expanded", document.body.classList.toggle("menou"))
     }, addEventListener("pointerdown", t => {
         t.target.closest("#gonia,#menou") || (document.body.classList.remove("menou"), c("#menou").setAttribute("aria-expanded", !1))
@@ -3465,7 +3473,7 @@
     }).catch(() => {
         c("#xekina").textContent = "Δεν φόρτωσαν οι εικόνες"
     }), window.__G = {
-        version:"2.0",
+        version:"3.0",
         get G() {
             return l
         },
